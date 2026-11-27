@@ -1,0 +1,18 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# In the Render dashboard: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: roman-tool-hindi
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn web.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/exceptions
+    autoDeploy: true            # redeploy on every push to main
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # The site is public, so uploading or clearing the word list needs this
+      # token. Render generates a random value; find it under Environment.
+      - key: ADMIN_TOKEN
+        generateValue: true
